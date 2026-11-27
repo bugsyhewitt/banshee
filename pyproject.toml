@@ -1,0 +1,28 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "banshee"
+version = "0.1.0"
+description = "Certificate transparency log subdomain discovery for bug bounty and pentesting"
+requires-python = ">=3.11"
+dependencies = [
+    "click>=8.0",
+    "requests>=2.28",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov",
+]
+
+[project.scripts]
+banshee = "banshee.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/banshee"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
